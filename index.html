@@ -29,10 +29,10 @@ a{color:inherit;text-decoration:none}
 .top-link{font-size:.875rem;border:1px solid var(--line);border-radius:100px;padding:7px 13px}
 .top-link .icon{width:17px;height:17px}
 main{padding-block:30px 56px}
-.hero{background:#163d31;color:#f8fbf2;border-radius:28px;padding:34px 38px;display:grid;grid-template-columns:1fr minmax(270px,.68fr);gap:35px;align-items:center;position:relative;overflow:hidden}
+.hero{background:#163d31;color:#f8fbf2;border-radius:28px;padding:34px 38px;display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.68fr);gap:35px;align-items:center;position:relative;overflow:hidden}
 .hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border:1px solid #a7d6a329;border-radius:50%;width:410px;height:410px;left:-88px;top:-260px}
 .hero:after{width:480px;height:480px;left:-124px;top:-294px}
-.hero>*{position:relative;z-index:1}
+.hero>*{position:relative;z-index:1;min-width:0}
 .hero-kicker{display:flex;align-items:center;gap:7px;color:var(--lime);font-weight:700;font-size:.875rem;margin:0}
 .hero-kicker .icon{width:17px;height:17px}
 h1,h2,h3,p{margin:0}
@@ -116,15 +116,15 @@ meter::-moz-meter-bar{background:#4f8564}
 .mobile-total{display:none}
 @media(min-width:1440px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:980px){.wrap{width:calc(100% - 38px)}.layout{grid-template-columns:minmax(0,1fr) 275px;gap:13px}.cards{grid-template-columns:repeat(auto-fill,minmax(182px,1fr))}.basket{padding:12px}}
-@media(max-width:720px){.wrap{width:calc(100% - 24px)}.top .wrap{height:57px}main{padding-block:13px 95px}.hero{padding:18px;gap:15px;grid-template-columns:1fr;border-radius:20px}.hero p:last-child{font-size:.92rem}.layout{grid-template-columns:1fr;margin-top:18px}.basket{position:static;grid-row:auto}.mobile-total{position:fixed;z-index:5;bottom:0;inset-inline:0;display:block;background:var(--paper);border-top:1px solid var(--line);padding:7px 0 max(7px,env(safe-area-inset-bottom))}.mobile-total a{display:flex;align-items:center;justify-content:space-between;gap:5px;font-weight:800;font-size:.9rem}.mobile-total small{display:block;color:var(--muted);font-size:.77rem}.mobile-total small.over{color:var(--red)}.mobile-total .add{font-size:.82rem;padding:7px 10px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.picture{height:118px;margin:6px 6px 0}.card-body{padding:9px}.card{border-radius:15px}.card h4{font-size:.91rem}.stepper button{width:25px;height:31px}.stepper output{padding-inline:4px;min-width:20px}}
-@media(max-width:365px){.card-bottom{flex-wrap:wrap}}
+@media(max-width:720px){.wrap{width:calc(100% - 24px)}.top .wrap{height:57px}main{padding-block:13px 95px}.hero{padding:18px;gap:15px;grid-template-columns:minmax(0,1fr);border-radius:20px}.hero p:last-child{font-size:.92rem}.layout{grid-template-columns:1fr;margin-top:18px}.basket{position:static;grid-row:auto}.mobile-total{position:fixed;z-index:5;bottom:0;inset-inline:0;display:block;background:var(--paper);border-top:1px solid var(--line);padding:7px 0 max(7px,env(safe-area-inset-bottom))}.mobile-total a{display:flex;align-items:center;justify-content:space-between;gap:5px;font-weight:800;font-size:.9rem}.mobile-total small{display:block;color:var(--muted);font-size:.77rem}.mobile-total small.over{color:var(--red)}.mobile-total .add{font-size:.82rem;padding:7px 10px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.picture{height:118px;margin:6px 6px 0}.card-body{padding:9px}.card{border-radius:15px}.card h4{font-size:.91rem}.stepper button{width:25px;height:31px}.stepper output{padding-inline:4px;min-width:20px}}
+@media(max-width:365px){.card-bottom{flex-wrap:wrap}.receipt-bar{flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="#" aria-label="سبد اعتبار، بالای صفحه"><span class="mark" data-icon="bag"></span>سبد اعتبار</a><a href="#basket" class="top-link"><span data-icon="basket"></span> سبد خرید <span class="count" id="header-count">۰</span></a></div></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="title">
-<div><p class="hero-kicker"><span data-icon="wallet"></span> برنامه‌ریز خرید</p><h1 id="title">خرید با اعتبار</h1><p>اعتبارت را وارد کن و سبدت را با تغییر تعداد بسته‌ها تنظیم کن.</p></div>
+<div><p class="hero-kicker"><span data-icon="wallet"></span> برنامه‌ریز خرید</p><h1 id="title">خرید با اعتبار</h1><p>اعتبار خود را وارد کنید</p></div>
 <div class="wallet"><label for="credit"><span data-icon="wallet"></span> اعتبار خرید</label><div class="money-input"><input id="credit" inputmode="numeric" autocomplete="off" placeholder="۱٬۲۰۰٬۰۰۰"><span>تومان</span></div></div>
 </section>
 <div class="layout">
@@ -164,15 +164,15 @@ const products = [
 {"id":"classic-cream","group":"مربا و اسپرید","name":"کرم صبحانه کلاسیک","detail":"۲۰۰ گرم","variants":[["1",216000]],"image":"https://kalleh.com/wp-content/uploads/2019/06/%DA%A9%D8%B1%D9%85-%D8%B5%D8%A8%D8%AD%D8%A7%D9%86%D9%87-%DA%A9%D9%84%D8%A7%D8%B3%DB%8C%DA%A9-%DA%A9%D8%A7%D8%AA%D9%84%D8%A7-1-300x300.png"},
 {"id":"hazelnut-cream","group":"مربا و اسپرید","name":"کرم صبحانه فندقی","detail":"۲۰۰ گرم","variants":[["1",480000]],"image":"https://kalleh.com/wp-content/uploads/2023/10/%DA%A9%D8%B1%D9%85-%D8%B5%D8%A8%D8%AD%D8%A7%D9%86%D9%87-%D9%81%D9%86%D8%AF%D9%82%DB%8C-%DA%A9%D8%A7%D8%AA%D9%84%D8%A7-1-300x300.png"},
 {"id":"cocoa-cream","group":"مربا و اسپرید","name":"کرم کاکائو","detail":"۲۰۰ گرم · مدل ش","variants":[["1",314000]]},
-{"id":"leaf-coffee","group":"شیر و شیر طعم‌دار","name":"شیرقهوه لیف","detail":"۲۰۰ میلی‌لیتر","variants":[["1",64000],["2",128000],["5",320000]],"image":"https://www.highshop.ir/images/items/L9052.gif"},
-{"id":"leaf-melon","group":"شیر و شیر طعم‌دار","name":"شیرطالبی لیف","detail":"۲۰۰ میلی‌لیتر","variants":[["1",53000],["2",106000],["5",265000]],"image":"https://iranco.com/images/products/748.jpg"},
-{"id":"leaf-honey","group":"شیر و شیر طعم‌دار","name":"شیرعسل لیف","detail":"۲۰۰ میلی‌لیتر","variants":[["1",48000],["2",96000],["5",240000]],"image":"https://iranco.com/images/products/744.jpg"},
-{"id":"leaf-chocolate","group":"شیر و شیر طعم‌دار","name":"شیرکاکائو لیف","detail":"۲۰۰ میلی‌لیتر","variants":[["1",62000],["2",124000],["5",310000]],"image":"https://www.highshop.ir/images/items/L16216.gif"},
-{"id":"leaf-banana","group":"شیر و شیر طعم‌دار","name":"شیر موز لیف","detail":"۲۰۰ میلی‌لیتر","variants":[["1",57000],["2",114000],["5",285000]],"image":"https://www.highshop.ir/images/items/L9058.gif"},
-{"id":"low-fat","group":"شیر و شیر طعم‌دار","name":"شیر کم‌چرب","detail":"۲۰۰ میلی‌لیتر","variants":[["1",48000],["2",96000],["5",240000]],"image":"https://www.highshop.ir/images/items/L9044.gif"},
-{"id":"uht","group":"شیر و شیر طعم‌دار","name":"شیر ۳٪","detail":"۱ لیتر","variants":[["1",172000],["2",344000]],"image":"https://khoshnamak.com/UpImage/172acf22-1a61-4d78-85f4-bb5700da571e.jpg"},
-{"id":"esl","group":"شیر و شیر طعم‌دار","name":"شیر پرچرب ESL","detail":"۹۵۵ میلی‌لیتر","variants":[["1",142000],["2",284000]],"image":"https://www.highshop.ir/images/items/L8975.gif"},
-{"id":"chocolate-liter","group":"شیر و شیر طعم‌دار","name":"شیرکاکائو پاکتی","detail":"۱ لیتر","variants":[["1",209000],["2",418000]],"image":"https://www.highshop.ir/images/items/L9048.gif"},
+{"id":"leaf-coffee","group":"شیر و شیر طعم‌دار","name":"شیرقهوه لیف","detail":"۲۰۰ میلی‌لیتر","variants":[["1",64000],["2",128000],["5",320000]],"image":"https://kalleh.com/wp-content/uploads/2019/06/%D8%B4%DB%8C%D8%B1-%D9%82%D9%87%D9%88%D9%87-%DA%A9%D8%A7%D9%84%D9%87-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C.png.webp"},
+{"id":"leaf-melon","group":"شیر و شیر طعم‌دار","name":"شیرطالبی لیف","detail":"۲۰۰ میلی‌لیتر","variants":[["1",53000],["2",106000],["5",265000]],"image":"https://kalleh.com/wp-content/uploads/2019/06/%D8%B4%DB%8C%D8%B1-%D8%B7%D8%A7%D9%84%D8%A8%DB%8C-%D8%BA%D9%86%DB%8C-%D8%B4%D8%AF%D9%87-%DA%A9%D8%A7%D9%84%D9%87.png.webp"},
+{"id":"leaf-honey","group":"شیر و شیر طعم‌دار","name":"شیرعسل لیف","detail":"۲۰۰ میلی‌لیتر","variants":[["1",48000],["2",96000],["5",240000]],"image":"https://kalleh.com/wp-content/uploads/2019/06/%D8%B4%DB%8C%D8%B1-%D8%B9%D8%B3%D9%84.png.webp"},
+{"id":"leaf-chocolate","group":"شیر و شیر طعم‌دار","name":"شیرکاکائو لیف","detail":"۲۰۰ میلی‌لیتر","variants":[["1",62000],["2",124000],["5",310000]],"image":"https://kalleh.com/wp-content/uploads/2019/06/%D8%B4%DB%8C%D8%B1-%DA%A9%D8%A7%DA%A9%D8%A7%D8%A6%D9%88-%D8%BA%D9%86%DB%8C%E2%80%8C%D8%B4%D8%AF%D9%87-%DA%A9%D8%A7%D9%84%D9%87.png.webp"},
+{"id":"leaf-banana","group":"شیر و شیر طعم‌دار","name":"شیر موز لیف","detail":"۲۰۰ میلی‌لیتر","variants":[["1",57000],["2",114000],["5",285000]],"image":"https://kalleh.com/wp-content/uploads/2019/06/%D8%B4%DB%8C%D8%B1-%D9%85%D9%88%D8%B2-%D8%BA%D9%86%DB%8C%E2%80%8C-%D8%B4%D8%AF%D9%87-%DA%A9%D8%A7%D9%84%D9%87-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1.png.webp"},
+{"id":"low-fat","group":"شیر و شیر طعم‌دار","name":"شیر کم‌چرب","detail":"۲۰۰ میلی‌لیتر","variants":[["1",48000],["2",96000],["5",240000]],"image":"https://kalleh.com/wp-content/uploads/2019/06/%D8%B4%DB%8C%D8%B1-%DA%A9%D9%85-%DA%86%D8%B1%D8%A8-%D8%BA%D9%86%DB%8C-%D8%B4%D8%AF%D9%87-%DA%A9%D8%A7%D9%84%D9%87.png.webp"},
+{"id":"uht","group":"شیر و شیر طعم‌دار","name":"شیر ۳٪","detail":"۱ لیتر","variants":[["1",172000],["2",344000]],"image":"https://kalleh.com/wp-content/uploads/2019/06/%D8%B4%DB%8C%D8%B1-%D9%BE%D8%B1-%DA%86%D8%B1%D8%A8-3-%D8%AF%D8%B1%D8%B5%D8%AF-%DA%86%D8%B1%D8%A8%DB%8C.png.webp"},
+{"id":"esl","group":"شیر و شیر طعم‌دار","name":"شیر پرچرب ESL","detail":"۹۵۵ میلی‌لیتر","variants":[["1",142000],["2",284000]],"image":"https://kalleh.com/wp-content/uploads/2019/06/%D8%B4%DB%8C%D8%B1-%D9%BE%D8%B1%DA%86%D8%B1%D8%A8.png.webp"},
+{"id":"chocolate-liter","group":"شیر و شیر طعم‌دار","name":"شیرکاکائو پاکتی","detail":"۱ لیتر","variants":[["1",209000],["2",418000]],"image":"https://kalleh.com/wp-content/uploads/2019/06/%D8%B4%DB%8C%D8%B1-%DA%A9%D8%A7%DA%A9%D8%A7%D8%A6%D9%88-%D9%81%D8%B1%D8%A7%D8%AF%D9%85%D8%A7.png.webp"},
 {"id":"protein","group":"شیر و شیر طعم‌دار","name":"شیر پروتئینه پاکتی","detail":"۳۳۰ میلی‌لیتر · طعم در فهرست مشخص نشده","variants":[["1",180000],["2",360000],["5",900000]]},
 {"id":"protein-coffee","group":"شیر و شیر طعم‌دار","name":"شیر پروتئینه قهوه پاکتی","detail":"۳۳۰ میلی‌لیتر","variants":[["1",180000]],"image":"https://bamomarket.com/images/1711893699827.jpg"},
 {"id":"macchiato","group":"قهوه و چای","name":"سولاته ماکیاتو","detail":"۲۲۵ میلی‌لیتر","variants":[["1",162000]],"image":"https://iranco.com/images/products/392.jpg"},
@@ -352,7 +352,7 @@ function basketDetails(creditAmount) {
   }
   const over = creditAmount !== null && total > creditAmount;
   const difference = creditAmount === null ? '' : money(Math.abs(creditAmount - total));
-  const status = creditAmount === null ? 'اعتبار خرید را وارد کن' :
+  const status = creditAmount === null ? 'اعتبار خود را وارد کنید' :
     over ? 'بیشتر از اعتبار' : total === creditAmount ? 'برابر با اعتبار' : 'اعتبار باقی‌مانده';
   return {entries, total, count, over, difference, status};
 }
