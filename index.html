@@ -191,9 +191,9 @@ const products = [
 {"id":"cream-200","group":"پنیر، خامه و کره","name":"خامه پاکتی تتراپک","detail":"۲۰۰ میلی‌لیتر","variants":[["1",124000],["2",248000]],"image":"https://bazar-center.com/245659-large_default/%D8%AE%D8%A7%D9%85%D8%A9_%D9%82%D8%B4%D8%B7%D8%A9_%D8%AA%D8%AA%D8%B1%D8%A7%D8%A8%D9%83_%D8%A8%D8%A7%D9%83%D9%8A%D8%AA_%D9%83%D8%A7%D9%84%D8%A9_200_%D8%BA%D9%85__24.jpg"},
 {"id":"cream-100","group":"پنیر، خامه و کره","name":"خامه چهارگوش","detail":"۱۰۰ گرم · س/ش","variants":[["1",70000]]},
 {"id":"butter","group":"پنیر، خامه و کره","name":"کره","detail":"۵۰ گرم","variants":[["1",66000],["2",132000]],"image":"https://www.highshop.ir/images/items/L9271.gif"},
-{"id":"eggs","group":"اقلام پایه","name":"تخم‌مرغ","detail":"هر بسته ۶ عدد","variants":[["1",178000],["2",356000],["5",890000]],"image":"https://cdn.tezolmarket.com/media/products/large/15323310_5984.jpg"},
-{"id":"sugar","group":"اقلام پایه","name":"شکر","detail":"۴۵۰ گرم","variants":[["1",77000]]},
-{"id":"sugar-cubes","group":"اقلام پایه","name":"قند","detail":"۴۰۰ گرم","variants":[["1",120000]]}
+{"id":"eggs","group":"اقلام پایه","name":"تخم‌مرغ","detail":"هر بسته ۶ عدد","variants":[["1",178000],["2",356000],["5",890000]],"image":"https://lhr.greenvalley.pk/cdn/shop/files/Menu_Eggs_6_Pcs_f4d3bbce-5b5a-48a7-94da-a2872fc657c2.webp?v=1754898758"},
+{"id":"sugar","group":"اقلام پایه","name":"شکر","detail":"۴۵۰ گرم","variants":[["1",77000]],"image":"https://img06.weeecdn.com/item/image/555/607/27F3CBEC53F55F23.jpeg"},
+{"id":"sugar-cubes","group":"اقلام پایه","name":"قند","detail":"۴۰۰ گرم","variants":[["1",120000]],"image":"https://unbama.it/img/w/20254/13/%D9%82%D9%86%D8%AF-%D8%AD%D8%A8%D9%87-%DB%8C%DA%A9-%D9%88-%DB%8C%DA%A9-400-%DA%AF%D8%B1%D9%85.jpg?v=3750000"}
 ];
 const icons = {
   print:'<path d="M6 9V3h12v6M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6zM17 12h1"/>' ,
@@ -471,27 +471,23 @@ function receiptCanvas(details, amount, photos) {
   text(new Intl.DateTimeFormat('fa-IR', {dateStyle:'long'}).format(new Date()), 36, 89, 18, 600, '#e4eee6');
   ctx.textAlign = 'right';
   rect(24, 143, 812, 43, '#ecf3e7');
-  text('محصول', 818, 165, 17, 800);
+  text('محصول', 726, 165, 17, 800);
   text('تعداد بسته', 480, 165, 16, 800);
   text('قیمت هر بسته', 371, 165, 16, 800);
   text('مبلغ ردیف', 199, 165, 16, 800);
   details.entries.forEach(({product, quantity, price, subtotal, detail}, index) => {
     const y = tableTop + index * rowHeight;
     if (index % 2) rect(24, y, 812, rowHeight, '#f8f6f1');
-    rect(769, y + 13, 54, 54, '#ecf3e7');
+    text(fmt(index + 1), 821, y + 40, 16, 750, muted);
     const photo = photos.get(product.id);
     if (photo) {
-      const ratio = Math.min(50 / photo.naturalWidth, 50 / photo.naturalHeight);
+      const ratio = Math.min(60 / photo.naturalWidth, 60 / photo.naturalHeight);
       const w = photo.naturalWidth * ratio;
       const h = photo.naturalHeight * ratio;
-      ctx.drawImage(photo, 796 - w / 2, y + 40 - h / 2, w, h);
-    } else {
-      ctx.textAlign = 'center';
-      text(fmt(index + 1), 796, y + 40, 18, 800, green);
-      ctx.textAlign = 'right';
+      ctx.drawImage(photo, 764 - w / 2, y + 40 - h / 2, w, h);
     }
-    text(product.name, 753, y + 28, 19, 800, ink, 252);
-    text(detail, 753, y + 55, 14, 600, muted, 252);
+    text(product.name, 726, y + 28, 19, 800, ink, 232);
+    text(detail, 726, y + 55, 14, 600, muted, 232);
     text(fmt(quantity), 468, y + 40, 18, 700, ink, 76);
     text(money(price), 371, y + 40, 16, 650, ink, 150);
     text(money(subtotal), 199, y + 40, 17, 800, ink, 160);
