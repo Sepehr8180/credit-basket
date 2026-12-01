@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6f1">
+<meta name="description" content="سبد خریدت را بر اساس اعتبارت تنظیم کن.">
+<title>سبد اعتبار | برنامه‌ریز خرید</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8f6f1;--paper:#fffdf9;--ink:#172a23;--muted:#53655e;--line:#e4e6dc;--green:#204d3d;--lime:#d8f48c;--soft:#ecf3e7;--red:#a12e31;--amber:#f9eee2;--radius:21px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.65 Vazirmatn,Tahoma,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #417a5f;outline-offset:3px}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+.wrap{width:min(1450px,100% - 72px);margin-inline:auto}
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.top .wrap{height:67px;display:flex;align-items:center;justify-content:space-between}
+.brand,.top-link{display:inline-flex;align-items:center;gap:10px;font-weight:800}
+.mark,.round-icon,.basket-icon{display:inline-grid;place-items:center}
+.mark{width:37px;height:37px;border-radius:12px;background:var(--green);color:var(--lime)}
+.icon{width:23px;height:23px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.top-link{font-size:.875rem;border:1px solid var(--line);border-radius:100px;padding:7px 13px}
+.top-link .icon{width:17px;height:17px}
+main{padding-block:30px 56px}
+.hero{background:#163d31;color:#f8fbf2;border-radius:28px;padding:34px 38px;display:grid;grid-template-columns:1fr minmax(270px,.68fr);gap:35px;align-items:center;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border:1px solid #a7d6a329;border-radius:50%;width:410px;height:410px;left:-88px;top:-260px}
+.hero:after{width:480px;height:480px;left:-124px;top:-294px}
+.hero>*{position:relative;z-index:1}
+.hero-kicker{display:flex;align-items:center;gap:7px;color:var(--lime);font-weight:700;font-size:.875rem;margin:0}
+.hero-kicker .icon{width:17px;height:17px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2rem,4vw,3.8rem);font-weight:900;line-height:1.21;letter-spacing:-.04em;margin-block:7px 9px}
+.hero p:last-child{color:#dce9df}
+.wallet{border:1px solid #ffffff3b;background:#ffffff0b;border-radius:18px;padding:16px}
+.wallet label{display:flex;align-items:center;gap:8px;font-weight:750;margin-bottom:8px}
+.wallet label .icon{width:20px;height:20px;color:var(--lime)}
+.money-input{background:var(--paper);color:var(--ink);border-radius:12px;display:flex;align-items:center;padding:0 12px;gap:10px}
+.money-input input{flex:1;min-width:0;border:0;background:none;padding:11px 0;font-weight:800;font-size:1.2rem}
+.money-input span{color:var(--muted);font-size:.875rem}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 335px;align-items:start;gap:24px;margin-top:27px}
+.catalog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.catalog-head h2,.basket h2{font-size:1.38rem;font-weight:900}
+.search{display:flex;align-items:center;gap:8px;padding:3px 11px;background:var(--paper);border:1px solid var(--line);border-radius:12px;color:var(--muted);width:min(255px,56%)}
+.search input{width:100%;border:0;background:none;padding:6px 0;min-width:0;font-size:.92rem}
+.search .icon{width:18px;height:18px;flex-shrink:0}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:23px}
+.filter,.pack{border:1px solid var(--line);border-radius:100px;background:var(--paper);font-size:.875rem;font-weight:700;padding:5px 11px;white-space:nowrap}
+.filter[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.category{margin-bottom:26px}
+.category-head{display:flex;align-items:center;gap:9px;margin-block:0 11px}
+.category-head:after{content:"";flex:1;border-top:1px solid var(--line)}
+.category-head h3{font-weight:850;font-size:1.03rem}
+.count{font-size:.82rem;color:var(--muted);background:#eceee6;border-radius:6px;padding:0 7px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(218px,1fr));gap:13px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.picture{height:148px;margin:9px 9px 0;position:relative;isolation:isolate;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:#587664;overflow:hidden}
+.category:nth-child(3n+1) .picture{background:#f4ede2;color:#8b6b49}
+.category:nth-child(3n+2) .picture{background:#f1ecec;color:#886c71}
+.picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;z-index:1;padding:7px;mix-blend-mode:multiply}
+.placeholder{text-align:center;font-size:.78rem}
+.placeholder .icon{width:39px;height:39px;display:block;margin:0 auto 6px}
+.card-body{display:flex;flex-direction:column;flex:1;padding:11px 12px 12px}
+.card h4{margin:0;font-size:1rem;font-weight:850;line-height:1.42}
+.detail{margin-block:2px 6px;color:var(--muted);font-size:.82rem;min-height:1.35em}
+.choices{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:9px}
+.pack{font-size:.78rem;padding:3px 7px}
+.pack[aria-pressed=true]{background:var(--soft);color:var(--green);border-color:#8caa97}
+.card-bottom{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.price{font-weight:900;white-space:nowrap}
+.unit{font-size:.72rem;color:var(--muted);font-weight:650;margin-inline-start:4px}
+.stepper{display:flex;align-items:center;direction:rtl;border:1px solid var(--line);border-radius:10px;overflow:hidden;white-space:nowrap}
+.stepper button{border:0;background:var(--soft);color:var(--green);height:34px;width:33px;padding:0;font-size:1.2rem;line-height:1}
+.stepper button:disabled{color:#9ba59c;background:#f3f4ef}
+.stepper output{padding-inline:7px;min-width:26px;text-align:center;font-weight:800}
+.add{background:var(--green);color:#fff;border:0;border-radius:10px;padding:5px 9px;font-weight:800;font-size:.83rem;white-space:nowrap}
+.basket{position:sticky;top:15px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;scroll-margin-top:12px}
+.basket-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.basket-icon{width:37px;height:37px;border-radius:11px;background:var(--soft);color:var(--green)}
+.basket-head .count{margin-inline-start:auto}
+.totals{background:#f1f5ea;border-radius:14px;padding:13px}
+.totals.over{background:#f9eae8;color:var(--red)}
+.total-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:.9rem}
+.primary .price{font-size:1.37rem}
+meter{width:100%;height:9px;display:block;margin-block:10px;appearance:none;background:none;border:0;border-radius:100px;overflow:hidden}
+meter::-webkit-meter-bar{background:#dee6da;border:0;border-radius:100px;height:9px}
+meter::-webkit-meter-optimum-value{background:#4f8564}
+.over meter::-webkit-meter-optimum-value{background:var(--red)}
+meter::-moz-meter-bar{background:#4f8564}
+.over meter::-moz-meter-bar{background:var(--red)}
+.basket-list{max-height:min(47vh,530px);overflow:auto;margin-top:10px}
+.line-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:.84rem}
+.line-item:last-child{border-bottom:0}
+.line-item p{color:var(--muted);font-size:.77rem}
+.line-bottom{margin-top:5px;display:flex;justify-content:space-between;align-items:center}
+.empty{color:var(--muted);text-align:center;border:1px dashed var(--line);padding:16px;border-radius:13px;font-size:.9rem}
+.clear{background:none;border:0;color:var(--red);margin-top:8px;padding:5px 0;font-size:.85rem;font-weight:750}
+.mobile-total{display:none}
+@media(min-width:1440px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:980px){.wrap{width:calc(100% - 38px)}.layout{grid-template-columns:minmax(0,1fr) 275px;gap:13px}.cards{grid-template-columns:repeat(auto-fill,minmax(182px,1fr))}.basket{padding:12px}}
+@media(max-width:720px){.wrap{width:calc(100% - 24px)}.top .wrap{height:57px}main{padding-block:13px 95px}.hero{padding:18px;gap:15px;grid-template-columns:1fr;border-radius:20px}.hero p:last-child{font-size:.92rem}.layout{grid-template-columns:1fr;margin-top:18px}.basket{position:static;grid-row:auto}.mobile-total{position:fixed;z-index:5;bottom:0;inset-inline:0;display:block;background:var(--paper);border-top:1px solid var(--line);padding:7px 0 max(7px,env(safe-area-inset-bottom))}.mobile-total a{display:flex;align-items:center;justify-content:space-between;gap:5px;font-weight:800;font-size:.9rem}.mobile-total small{display:block;color:var(--muted);font-size:.77rem}.mobile-total small.over{color:var(--red)}.mobile-total .add{font-size:.82rem;padding:7px 10px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.picture{height:118px;margin:6px 6px 0}.card-body{padding:9px}.card{border-radius:15px}.card h4{font-size:.91rem}.stepper button{width:25px;height:31px}.stepper output{padding-inline:4px;min-width:20px}}
+@media(max-width:365px){.card-bottom{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="#" aria-label="سبد اعتبار، بالای صفحه"><span class="mark" data-icon="bag"></span>سبد اعتبار</a><a href="#basket" class="top-link"><span data-icon="basket"></span> سبد خرید <span class="count" id="header-count">۰</span></a></div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="title">
+<div><p class="hero-kicker"><span data-icon="wallet"></span> برنامه‌ریز خرید</p><h1 id="title">خرید با اعتبار</h1><p>اعتبارت را وارد کن و سبدت را با تغییر تعداد بسته‌ها تنظیم کن.</p></div>
+<div class="wallet"><label for="credit"><span data-icon="wallet"></span> اعتبار خرید</label><div class="money-input"><input id="credit" inputmode="numeric" autocomplete="off" placeholder="مثلاً ۱٬۰۰۰٬۰۰۰"><span>تومان</span></div></div>
+</section>
+<div class="layout">
+<section aria-labelledby="catalog-title"><div class="catalog-head"><h2 id="catalog-title">محصولات</h2><label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="جست‌وجوی محصول" aria-label="جست‌وجوی محصول"></label></div><div class="filters" id="filters" aria-label="دسته‌بندی محصولات"></div><div id="catalog"></div></section>
+<aside class="basket" id="basket" aria-labelledby="basket-title"><div class="basket-head"><span class="basket-icon" data-icon="basket"></span><h2 id="basket-title">سبد خرید</h2><span class="count" id="basket-count"></span></div>
+<div class="totals" id="totals" role="status" aria-live="polite">
+<div class="total-row primary"><span>جمع سبد</span><strong class="price" id="total"></strong></div>
+<meter id="meter" min="0" max="100" value="0" aria-label="درصد استفاده از اعتبار" hidden></meter>
+<div class="total-row"><span id="balance-label"></span><strong id="balance"></strong></div>
+</div><div class="basket-list" id="items"></div><button class="clear" id="clear" type="button" hidden>خالی کردن سبد</button></aside>
+</div></main>
+<div class="mobile-total"><a class="wrap" href="#basket"><div><span id="mobile-total"></span><small id="mobile-balance"></small></div><span class="add">دیدن سبد</span></a></div>
+<noscript>برای محاسبهٔ سبد خرید، جاوااسکریپت مرورگر را فعال کن.</noscript>
+<script>
+const products = [
+{"id":"waffle","group":"تنقلات و صبحانه","name":"وافل کارامل سوربن","detail":"","variants":[["1",34000],["2",68000],["5",170000],["20",680000]],"image":"https://www.highshop.ir/images/items/L7508.gif"},
+{"id":"wafer","group":"تنقلات و صبحانه","name":"ویفر فندقی","detail":"","variants":[["1",64000],["2",128000],["5",320000]],"image":"https://www.highshop.ir/images/items/L7496.gif"},
+{"id":"halva","group":"تنقلات و صبحانه","name":"حلوا شکری","detail":"۵۰ گرم","variants":[["1",44000],["2",88000],["5",220000]]},
+{"id":"strawberry","group":"مربا و اسپرید","name":"مربا توت‌فرنگی","detail":"۲۰۰ گرم","variants":[["1",270000]]},
+{"id":"sour-cherry","group":"مربا و اسپرید","name":"مربا آلبالو","detail":"۲۰۰ گرم","variants":[["1",238000]],"image":"https://azinmart.com/wp-content/uploads/albalokatelaa1.webp"},
+{"id":"fig","group":"مربا و اسپرید","name":"مربا انجیر","detail":"۲۰۰ گرم","variants":[["1",148000]],"image":"https://static.marketban.com/marketban/%DA%A9%D8%A7%D9%84%D8%A7%D9%87%D8%A7%DB%8C_%D8%B3%D9%88%D9%BE%D8%B1%D9%85%D8%A7%D8%B1%DA%A9%D8%AA%DB%8C/%D8%B5%D8%A8%D8%AD%D8%A7%D9%86%D9%87/%D9%85%D8%B1%D8%A8%D8%A7/8000065134249.jpg"},
+{"id":"mulberry","group":"مربا و اسپرید","name":"مربا شاه‌توت","detail":"۲۰۰ گرم","variants":[["1",280000]],"image":"https://iranco.com/images/products/301.jpg"},
+{"id":"peanut-50","group":"مربا و اسپرید","name":"اسپرید بادام‌زمینی","detail":"۵۰ گرم","variants":[["1",94000],["2",188000]]},
+{"id":"peanut-200","group":"مربا و اسپرید","name":"اسپرید بادام‌زمینی","detail":"۲۰۰ گرم","variants":[["1",280000]],"image":"https://azinmart.com/wp-content/uploads/catelabadam1.webp"},
+{"id":"hazelnut-spread","group":"مربا و اسپرید","name":"اسپرید شکلات فندقی","detail":"۲۰۰ گرم","variants":[["1",340000]]},
+{"id":"pistachio","group":"مربا و اسپرید","name":"اسپرید پسته اپتیموم","detail":"۲۰۰ گرم","variants":[["1",536000]],"image":"https://bamomarket.com/images/1767119242850.png"},
+{"id":"tahini","group":"مربا و اسپرید","name":"ارده","detail":"۲۰۰ گرم","variants":[["1",260000]]},
+{"id":"classic-cream","group":"مربا و اسپرید","name":"کرم صبحانه کلاسیک","detail":"۲۰۰ گرم","variants":[["1",216000]],"image":"https://iranco.com/images/products/289.jpg"},
+{"id":"hazelnut-cream","group":"مربا و اسپرید","name":"کرم صبحانه فندقی","detail":"۲۰۰ گرم","variants":[["1",480000]],"image":"https://iranco.com/images/products/293.jpg"},
+{"id":"cocoa-cream","group":"مربا و اسپرید","name":"کرم کاکائو","detail":"۲۰۰ گرم · مدل ش","variants":[["1",314000]]},
+{"id":"leaf-coffee","group":"شیر و شیر طعم‌دار","name":"شیرقهوه لیف","detail":"۲۰۰ میلی‌لیتر","variants":[["1",64000],["2",128000],["5",320000]],"image":"https://www.highshop.ir/images/items/L9052.gif"},
+{"id":"leaf-melon","group":"شیر و شیر طعم‌دار","name":"شیرطالبی لیف","detail":"۲۰۰ میلی‌لیتر","variants":[["1",53000],["2",106000],["5",265000]],"image":"https://iranco.com/images/products/748.jpg"},
+{"id":"leaf-honey","group":"شیر و شیر طعم‌دار","name":"شیرعسل لیف","detail":"۲۰۰ میلی‌لیتر","variants":[["1",48000],["2",96000],["5",240000]],"image":"https://iranco.com/images/products/744.jpg"},
+{"id":"leaf-chocolate","group":"شیر و شیر طعم‌دار","name":"شیرکاکائو لیف","detail":"۲۰۰ میلی‌لیتر","variants":[["1",62000],["2",124000],["5",310000]],"image":"https://www.highshop.ir/images/items/L16216.gif"},
+{"id":"leaf-banana","group":"شیر و شیر طعم‌دار","name":"شیر موز لیف","detail":"۲۰۰ میلی‌لیتر","variants":[["1",57000],["2",114000],["5",285000]],"image":"https://www.highshop.ir/images/items/L9058.gif"},
+{"id":"low-fat","group":"شیر و شیر طعم‌دار","name":"شیر کم‌چرب","detail":"۲۰۰ میلی‌لیتر","variants":[["1",48000],["2",96000],["5",240000]],"image":"https://www.highshop.ir/images/items/L9044.gif"},
+{"id":"uht","group":"شیر و شیر طعم‌دار","name":"شیر ۳٪","detail":"۱ لیتر","variants":[["1",172000],["2",344000]],"image":"https://khoshnamak.com/UpImage/172acf22-1a61-4d78-85f4-bb5700da571e.jpg"},
+{"id":"esl","group":"شیر و شیر طعم‌دار","name":"شیر پرچرب ESL","detail":"۹۵۵ میلی‌لیتر","variants":[["1",142000],["2",284000]],"image":"https://www.highshop.ir/images/items/L8975.gif"},
+{"id":"chocolate-liter","group":"شیر و شیر طعم‌دار","name":"شیرکاکائو پاکتی","detail":"۱ لیتر","variants":[["1",209000],["2",418000]],"image":"https://www.highshop.ir/images/items/L9048.gif"},
+{"id":"protein","group":"شیر و شیر طعم‌دار","name":"شیر پروتئینه پاکتی","detail":"۳۳۰ میلی‌لیتر · طعم در فهرست مشخص نشده","variants":[["1",180000],["2",360000],["5",900000]]},
+{"id":"protein-coffee","group":"شیر و شیر طعم‌دار","name":"شیر پروتئینه قهوه پاکتی","detail":"۳۳۰ میلی‌لیتر","variants":[["1",180000]],"image":"https://bamomarket.com/images/1711893699827.jpg"},
+{"id":"macchiato","group":"قهوه و چای","name":"سولاته ماکیاتو","detail":"۲۲۵ میلی‌لیتر","variants":[["1",162000]],"image":"https://iranco.com/images/products/392.jpg"},
+{"id":"espresso","group":"قهوه و چای","name":"سولاته اسپرسو","detail":"۲۲۵ میلی‌لیتر","variants":[["1",176000]],"image":"https://iranco.com/images/products/395.jpg"},
+{"id":"double","group":"قهوه و چای","name":"سولاته دابل اسپرسو","detail":"۲۲۵ میلی‌لیتر","variants":[["1",168000]],"image":"https://iranco.com/images/products/394.jpg"},
+{"id":"cappuccino","group":"قهوه و چای","name":"سولاته کاپوچینو","detail":"۲۲۵ میلی‌لیتر","variants":[["1",162000]],"image":"https://iranco.com/images/products/393.jpg"},
+{"id":"mocha","group":"قهوه و چای","name":"سولاته موکا","detail":"۲۲۵ میلی‌لیتر","variants":[["1",162000]],"image":"https://iranco.com/images/products/391.jpg"},
+{"id":"sucafe","group":"قهوه و چای","name":"سوکافه ۳ در ۱ اورجینال","detail":"","variants":[["بستهٔ پایه",174000],["بستهٔ ۲۰ عددی",800000],["۴ بستهٔ ۵ تایی",696000]],"image":"https://www.highshop.ir/images/items/L7235.gif"},
+{"id":"tea","group":"قهوه و چای","name":"چای ساده شهرزاد","detail":"۲۵ عدد","variants":[["1",183000]],"image":"https://www.highshop.ir/images/items/L8872.gif"},
+{"id":"amol","group":"پنیر، خامه و کره","name":"پنیر آمل گردویی","detail":"۲۰۰ گرم","variants":[["1",190000]],"image":"https://cdn11.bigcommerce.com/s-lbtzfspbze/images/stencil/1280x1280/products/5488/9992/_5___07275.1738609415.jpg?c=2"},
+{"id":"willie","group":"پنیر، خامه و کره","name":"پنیر خامه‌ای ویلی","detail":"۲۰۰ گرم · بیضی","variants":[["1",160000]],"image":"https://cdn11.bigcommerce.com/s-lbtzfspbze/images/stencil/760x760/products/5490/9994/6260161526984__72679.1738609718.jpg?c=2"},
+{"id":"anna","group":"پنیر، خامه و کره","name":"پنیر لبنه آنا","detail":"۳۵۰ گرم","variants":[["1",234000]],"image":"https://www.highshop.ir/images/items/L9126.gif"},
+{"id":"omah","group":"پنیر، خامه و کره","name":"پنیر اماه","detail":"۲۰۰ گرم","variants":[["1",120000]]},
+{"id":"wich-date","group":"پنیر، خامه و کره","name":"مینی‌ویچ پنیر و خرما","detail":"","variants":[["1",132000]]},
+{"id":"wich-cherry","group":"پنیر، خامه و کره","name":"مینی‌ویچ پنیر و مربای آلبالو","detail":"","variants":[["1",132000]]},
+{"id":"cream-200","group":"پنیر، خامه و کره","name":"خامه پاکتی تتراپک","detail":"۲۰۰ میلی‌لیتر","variants":[["1",124000],["2",248000]],"image":"https://bazar-center.com/245659-large_default/%D8%AE%D8%A7%D9%85%D8%A9_%D9%82%D8%B4%D8%B7%D8%A9_%D8%AA%D8%AA%D8%B1%D8%A7%D8%A8%D9%83_%D8%A8%D8%A7%D9%83%D9%8A%D8%AA_%D9%83%D8%A7%D9%84%D8%A9_200_%D8%BA%D9%85__24.jpg"},
+{"id":"cream-100","group":"پنیر، خامه و کره","name":"خامه چهارگوش","detail":"۱۰۰ گرم · س/ش","variants":[["1",70000]]},
+{"id":"butter","group":"پنیر، خامه و کره","name":"کره","detail":"۵۰ گرم","variants":[["1",66000],["2",132000]],"image":"https://www.highshop.ir/images/items/L9271.gif"},
+{"id":"eggs","group":"اقلام پایه","name":"تخم‌مرغ","detail":"هر بسته ۶ عدد","variants":[["1",178000],["2",356000],["5",890000]],"image":"https://cdn.tezolmarket.com/media/products/large/15323310_5984.jpg"},
+{"id":"sugar","group":"اقلام پایه","name":"شکر","detail":"۴۵۰ گرم","variants":[["1",77000]]},
+{"id":"sugar-cubes","group":"اقلام پایه","name":"قند","detail":"۴۰۰ گرم","variants":[["1",120000]]}];
+const icons = {
+  bag:'<path d="M5 8h14l2 13H3L5 8Z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/>',
+  basket:'<path d="M3 9h18l-2 10H5L3 9Z"/><path d="m8 9 4-6 4 6M9 13v3m6-3v3"/>',
+  wallet:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M21 10h-5a2 2 0 0 0 0 4h5m-5-2h.01"/>',
+  search:'<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/>',
+  photo:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 5-4 3 2 3-4 5 6"/>'
+};
+const icon = name => '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + icons[name] + '</svg>';
+document.querySelectorAll('[data-icon]').forEach(node => { node.innerHTML = icon(node.dataset.icon); });
+const byId = id => document.getElementById(id);
+const number = new Intl.NumberFormat('fa-IR');
+const fmt = value => number.format(value);
+const money = value => fmt(value) + ' تومان';
+const key = (product, variant) => product.id + ':' + variant;
+const storageKey = 'credit-basket-v1';
+const maxCredit = 999999999999;
+const maxQuantity = 9999;
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+let credit = Number.isSafeInteger(saved.credit) && saved.credit >= 0 && saved.credit <= maxCredit ? saved.credit : null;
+const basket = {};
+for (const product of products) {
+  product.variants.forEach((_, variant) => {
+    const itemKey = key(product, variant);
+    const quantity = saved.basket?.[itemKey];
+    if (Number.isSafeInteger(quantity) && quantity > 0 && quantity <= maxQuantity) basket[itemKey] = quantity;
+  });
+}
+const selection = new Map();
+for (const product of products) {
+  const index = product.variants.findIndex((_, variant) => basket[key(product, variant)]);
+  selection.set(product.id, Math.max(0, index));
+}
+const groups = [...new Set(products.map(product => product.group))];
+let group = '';
+const cardUpdates = new Map();
+function persist() {
+  try { localStorage.setItem(storageKey, JSON.stringify({credit, basket})); } catch {}
+}
+function normalize(text) {
+  return text.replace(/[يك]/g, character => character === 'ي' ? 'ی' : 'ک')
+    .replace(/[\u200c\s]+/g, ' ').toLowerCase().trim();
+}
+function digits(text) {
+  return text.replace(/[۰-۹٠-٩]/g, character => String(character.charCodeAt(0) & 15)).replace(/\D/g, '');
+}
+function variantLabel(product, variant) {
+  const label = product.variants[variant][0];
+  if (!/^\d+$/.test(label)) return label;
+  return product.id === 'eggs' ? fmt(+label) + ' بسته' : fmt(+label) + ' عددی';
+}
+function renderFilters() {
+  byId('filters').innerHTML = ['', ...groups].map((name, i) =>
+    '<button type="button" class="filter" data-group="' + i + '" aria-pressed="' + (group === name) + '">' + (name || 'همه') + '</button>'
+  ).join('');
+}
+function stepper(product, variant, quantity) {
+  const label = product.name + '، ' + variantLabel(product, variant);
+  return '<div class="stepper" data-variant="' + variant + '">' +
+    '<button type="button" data-action="increase" aria-label="افزایش ' + label + '"' + (quantity >= maxQuantity ? ' disabled' : '') + '>+</button>' +
+    '<output aria-label="تعداد بسته">' + fmt(quantity) + '</output>' +
+    '<button type="button" data-action="decrease" aria-label="کاهش ' + label + '"' + (quantity === 0 ? ' disabled' : '') + '>−</button></div>';
+}
+function change(product, variant, delta, target) {
+  const itemKey = key(product, variant);
+  const quantity = Math.min(maxQuantity, Math.max(0, (basket[itemKey] || 0) + delta));
+  if (quantity) basket[itemKey] = quantity;
+  else delete basket[itemKey];
+  persist();
+  cardUpdates.get(product.id)?.(target);
+  renderBasket(target);
+}
+function createCard(product) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.innerHTML = '<div class="picture"><span class="placeholder">' + icon('photo') + '<span>عکس محصول موجود نیست</span></span></div>' +
+    '<div class="card-body"><h4>' + product.name + '</h4><p class="detail">' + (product.detail || '&nbsp;') + '</p><div class="choices"></div><div class="card-bottom"></div></div>';
+  if (product.image) {
+    const picture = card.querySelector('.picture');
+    const img = document.createElement('img');
+    img.loading = 'lazy';
+    img.alt = 'بسته‌بندی ' + product.name;
+    img.referrerPolicy = 'no-referrer';
+    img.addEventListener('error', () => { img.remove(); picture.querySelector('.placeholder').hidden = false; });
+    picture.querySelector('.placeholder').hidden = true;
+    img.src = product.image;
+    picture.append(img);
+  }
+  const choices = card.querySelector('.choices');
+  choices.hidden = product.variants.length < 2;
+  choices.innerHTML = product.variants.map((_, index) =>
+    '<button type="button" class="pack" data-pack="' + index + '">' + variantLabel(product, index) + '</button>'
+  ).join('');
+  const bottom = card.querySelector('.card-bottom');
+  function update(target) {
+    const variant = selection.get(product.id);
+    const quantity = basket[key(product, variant)] || 0;
+    for (const button of choices.children) button.setAttribute('aria-pressed', Number(button.dataset.pack) === variant);
+    const focusedAction = target && bottom.contains(target) && document.activeElement === target && target.dataset.action;
+    bottom.innerHTML = '<span class="price">' + fmt(product.variants[variant][1]) + '<span class="unit">تومان</span></span>' +
+      (quantity ? stepper(product, variant, quantity) : '<button type="button" class="add" data-action="increase" aria-label="افزودن ' + product.name + '">+ افزودن</button>');
+    if (focusedAction) {
+      const replacement = bottom.querySelector('[data-action="' + focusedAction + '"]:not(:disabled)') || bottom.querySelector('button:not(:disabled)');
+      replacement?.focus({preventScroll:true});
+    }
+  }
+  cardUpdates.set(product.id, update);
+  card.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.dataset.pack !== undefined) {
+      selection.set(product.id, Number(button.dataset.pack));
+      update();
+    } else {
+      change(product, selection.get(product.id), button.dataset.action === 'increase' ? 1 : -1, button);
+    }
+  });
+  update();
+  return card;
+}
+function renderCatalog() {
+  const catalog = byId('catalog');
+  const words = normalize(byId('search').value).split(' ');
+  catalog.replaceChildren();
+  cardUpdates.clear();
+  for (const name of groups) {
+    if (group && group !== name) continue;
+    const matches = products.filter(product => product.group === name &&
+      words.every(word => normalize(product.name + ' ' + product.detail + ' ' + product.group).includes(word)));
+    if (!matches.length) continue;
+    const section = document.createElement('section');
+    section.className = 'category';
+    section.innerHTML = '<div class="category-head"><h3>' + name + '</h3><span class="count">' + fmt(matches.length) + '</span></div><div class="cards"></div>';
+    section.querySelector('.cards').append(...matches.map(createCard));
+    catalog.append(section);
+  }
+  if (!catalog.children.length) catalog.innerHTML = '<p class="empty">محصولی با این جست‌وجو پیدا نشد.</p>';
+}
+function renderBasket(target) {
+  let total = 0;
+  let count = 0;
+  const lines = [];
+  for (const product of products) {
+    product.variants.forEach(([, price], index) => {
+      const quantity = basket[key(product, index)] || 0;
+      if (!quantity) return;
+      const subtotal = price * quantity;
+      total += subtotal;
+      count += quantity;
+      lines.push('<article class="line-item" data-product="' + product.id + '" data-index="' + index + '"><strong>' + product.name +
+        '</strong><p>' + [product.detail, variantLabel(product, index)].filter(Boolean).join(' · ') + '</p><div class="line-bottom">' +
+        stepper(product, index, quantity) + '<strong>' + money(subtotal) + '</strong></div></article>');
+    });
+  }
+  const over = credit !== null && total > credit;
+  const difference = credit === null ? '' : money(Math.abs(credit - total));
+  const status = credit === null ? 'اعتبار خرید را وارد کن' :
+    over ? 'بیشتر از اعتبار' : total === credit ? 'برابر با اعتبار' : 'اعتبار باقی‌مانده';
+  byId('total').textContent = money(total);
+  byId('balance-label').textContent = status;
+  byId('balance').textContent = difference;
+  byId('totals').classList.toggle('over', over);
+  byId('header-count').textContent = fmt(count);
+  byId('basket-count').textContent = fmt(count) + ' بسته';
+  byId('mobile-total').textContent = 'جمع سبد ' + money(total);
+  byId('mobile-balance').textContent = status + (difference ? ' · ' + difference : '');
+  byId('mobile-balance').classList.toggle('over', over);
+  const meter = byId('meter');
+  meter.hidden = credit === null;
+  meter.value = credit ? Math.min(100, 100 * total / credit) : over ? 100 : 0;
+  const items = byId('items');
+  const focusLine = target && items.contains(target) && document.activeElement === target ? target.closest('.line-item') : null;
+  items.innerHTML = lines.join('') || '<p class="empty">سبد خالی است. از کارت محصولات یک بسته اضافه کن.</p>';
+  byId('clear').hidden = !lines.length;
+  if (focusLine) {
+    const replacement = items.querySelector('[data-product="' + focusLine.dataset.product + '"][data-index="' + focusLine.dataset.index + '"] [data-action="' + target.dataset.action + '"]:not(:disabled)') || items.querySelector('button:not(:disabled)');
+    (replacement || byId('basket-title')).focus({preventScroll:true});
+  }
+}
+byId('basket-title').tabIndex = -1;
+const creditInput = byId('credit');
+creditInput.value = credit === null ? '' : fmt(credit);
+creditInput.addEventListener('input', () => {
+  const value = digits(creditInput.value).slice(0, 12);
+  const digitsToRight = digits(creditInput.value.slice(creditInput.selectionStart)).length;
+  credit = value ? Number(value) : null;
+  const display = credit === null ? '' : fmt(credit);
+  if (creditInput.value !== display) {
+    creditInput.value = display;
+    let position = display.length;
+    while (position > 0 && digits(display.slice(position)).length < digitsToRight) position--;
+    creditInput.setSelectionRange(position, position);
+  }
+  persist();
+  renderBasket();
+});
+byId('filters').addEventListener('click', event => {
+  const button = event.target.closest('[data-group]');
+  if (!button) return;
+  group = ['', ...groups][Number(button.dataset.group)];
+  for (const filter of byId('filters').children) filter.setAttribute('aria-pressed', filter === button);
+  renderCatalog();
+});
+byId('search').addEventListener('input', renderCatalog);
+byId('items').addEventListener('click', event => {
+  const button = event.target.closest('[data-action]');
+  if (!button) return;
+  const line = button.closest('.line-item');
+  change(products.find(product => product.id === line.dataset.product), Number(line.dataset.index),
+    button.dataset.action === 'increase' ? 1 : -1, button);
+});
+byId('clear').addEventListener('click', () => {
+  for (const itemKey of Object.keys(basket)) delete basket[itemKey];
+  persist();
+  renderCatalog();
+  renderBasket();
+  byId('basket-title').focus({preventScroll:true});
+});
+renderFilters();
+renderCatalog();
+renderBasket();
+</script>
+</body>
+</html>
